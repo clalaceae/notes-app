@@ -101,3 +101,18 @@ class Notes(I):
         """).fetchall()
 
         return [dict(row) for row in rows]
+
+    def get_deleted(self, id: str):
+        """
+        Check deleted notes
+        """
+        row = self.conn.execute("""
+        --sql
+            SELECT * from deleted_notes
+            WHERE id = :id
+        ;
+        """, {
+            'id': id,
+        })
+
+        return row
