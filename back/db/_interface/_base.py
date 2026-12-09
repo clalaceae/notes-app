@@ -2,9 +2,9 @@ from sqlite3 import Connection
 from uuid import uuid4, UUID
 import datetime as dt
 
-type _ostr = str | None
+type ostr = str | None
 
-class I():
+class Base():
     """
     Base class for Notes, Tags
     """

@@ -1,6 +1,6 @@
-from base import I
+from ._base import Base
 
-class NoteTags(I):
+class NoteTags(Base):
     """
     Interface for performing SQL related to note-tag relationships
     """

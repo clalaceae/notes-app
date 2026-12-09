@@ -30,7 +30,7 @@ CREATE TABLE tags (
 ,   pid         TEXT    REFERENCES tags(id) ON DELETE CASCADE
 ,   is_system   INTEGER NOT NULL DEFAULT 0
         CHECK (is_system IN (0, 1))
-,   UNIQUE (name, parent_id)
+,   UNIQUE (name, pid)
 );
 
 -- note_tag --
@@ -51,6 +51,6 @@ CREATE TABLE deleted_notes (
 
 -- System Tags
 INSERT INTO tags VALUES
-    ('untitled', 'untitled', 1)
-,   ('empty', 'empty', 1)
+    ('untitled', 'untitled', NULL, 1)
+,   ('empty', 'empty', NULL, 1)
 ;

@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from contextlib import asynccontextmanager
-from db import database
+import db
 
 # 
 # FastAPI Setup
@@ -10,11 +10,10 @@ from db import database
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    database.migrate()
+    db.migrate()
     yield
 
 app = FastAPI(lifespan=lifespan)
-
 
 # 
 # Prevent write requests from unauthorised
@@ -49,6 +48,6 @@ async def check_write_origin(request: Request, call_next):
 # Router
 # 
 
-from routes import router
+from routes import notes_router
 
-app.include_router(router)
+app.include_router(notes_router)

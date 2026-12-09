@@ -1,10 +1,9 @@
 from fastapi import APIRouter
+import services
 
-# 
-# Routes
-# 
+notes_router = APIRouter(prefix="/api/notes", tags=["notes"])
 
-router = APIRouter(prefix="/api/notes", tags=["notes"])
-
-@router.get("")
-def list_notes():
+@notes_router.get("/list")
+def get_notes_list():
+    notes = services.list_notes()
+    return notes

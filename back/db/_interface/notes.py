@@ -1,11 +1,10 @@
-from base import I, _ostr
+from ._base import Base, ostr
 
-
-class Notes(I):
+class Notes(Base):
     """
     Interface for performing SQL related to notes
     """
-    def insert(self, content: str, offset: _ostr = None, timezone: str = None):
+    def insert(self, content: str, offset: ostr = None, timezone: str = None):
         """
         Insert a new note
         """
@@ -17,15 +16,16 @@ class Notes(I):
         
         self.conn.execute("""
         --sql
-            INSERT INTO notes (id, content, c_at, c_offset, c_timezone)
-            VALUES (:id, :cn, :ca, :co, :ct)
+            INSERT INTO notes (id, content, c_at, c_offset, c_timezone, u_at, u_offset, u_timezone)
+            VALUES (:id, :cn, :ca, :co, :ct, :ca, :co, :ct)
         ;
         """, {
             'id': id,
             'cn': content,
             'ca': c_at,
-            'co': offset,   # None becomes
-            'ct': timezone, # SQL NULL
+            'co': offset,   # None becomes SQL NULL
+            'ct': timezone,
+            # update fields = create fields
         })
 
         return
@@ -45,7 +45,7 @@ class Notes(I):
 
         return row
 
-    def update(self, id: str, content: str, offset: _ostr = None, timezone: _ostr = None):
+    def update(self, id: str, content: str, offset: ostr = None, timezone: ostr = None):
         """
         Update a note
         """

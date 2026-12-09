@@ -1,10 +1,10 @@
-from base import I, _ostr
+from ._base import Base, ostr
 
-class Tags(I):
+class Tags(Base):
     """
     Interface for performing SQL related to tags
     """
-    def insert(self, name: str, pid: _ostr = None):
+    def insert(self, name: str, pid: ostr = None):
         """
         Insert a new tag
         """
@@ -39,7 +39,7 @@ class Tags(I):
         return row
 
 
-    def update(self, id: str, name: _ostr = None, pid: _ostr = None):
+    def update(self, id: str, name: ostr = None, pid: ostr = None):
         """
         Update a tag
         """
